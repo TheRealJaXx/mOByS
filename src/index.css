@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #0f111a;
+  --color-studio-surface: #161824;
+  --color-studio-surface-variant: #1e2232;
+  --color-studio-blue: #3b82f6;
+  --color-studio-blue-light: #60a5fa;
+  --color-studio-green: #10b981;
+  --color-studio-amber: #f59e0b;
+  --color-studio-red: #ef4444;
+  --color-studio-text-primary: #f8fafc;
+  --color-studio-text-secondary: #94a3b8;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0f111a;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Clean custom scrollbars for dark studio sheets */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hardware-style vertical fader input styling */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #333a4d;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #60a5fa;
+  border: 2px solid #0f172a;
+  margin-top: -6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+input[type="range"].studio-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* CRT scanline overlay helper */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, var(--scanline-alpha, 0.25)) 3px,
+    rgba(0, 0, 0, var(--scanline-alpha, 0.25)) 4px
+  );
+  pointer-events: none;
+}
